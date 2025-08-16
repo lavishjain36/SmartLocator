@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLocator Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .test-input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 5px;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .checklist li:before {
+            content: "☐ ";
+            color: #007bff;
+            font-weight: bold;
+        }
+        .checklist li.checked:before {
+            content: "☑ ";
+            color: #28a745;
+        }
+        .checklist li.error:before {
+            content: "☒ ";
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 SmartLocator Extension Verification</h1>
+        
+        <div class="status warning">
+            <strong>Important:</strong> This page helps verify if your SmartLocator extension is working correctly.
+        </div>
+
+        <h3>Installation Checklist:</h3>
+        <ul class="checklist" id="installCheck">
+            <li>Extension loaded in chrome://extensions/</li>
+            <li>SmartLocator icon appears in browser toolbar</li>
+            <li>Popup opens when clicking extension icon</li>
+            <li>"Start Inspect Mode" button is visible</li>
+            <li>No error messages in extension popup</li>
+        </ul>
+
+        <h3>Functionality Test:</h3>
+        <ul class="checklist" id="functionCheck">
+            <li>Click "Start Inspect Mode" in popup</li>
+            <li>Cursor changes to crosshair on this page</li>
+            <li>Elements highlight when hovering</li>
+            <li>Clicking an element shows floating panel</li>
+            <li>Locators are generated and displayed</li>
+            <li>Copy to clipboard functionality works</li>
+        </ul>
+
+        <div class="status success">
+            <strong>Test Elements Below:</strong> Try clicking "Start Inspect Mode" and then click on any element below to test the extension.
+        </div>
+
+        <h3>Test Elements:</h3>
+        <button id="primary-btn" class="test-button" data-testid="primary-button">Primary Button</button>
+        <button class="test-button" name="secondary-btn">Secondary Button</button>
+        <button class="test-button" data-qa="test-button">QA Button</button>
+        
+        <br><br>
+        <input type="text" id="username" class="test-input" placeholder="Username" data-testid="username-input">
+        <input type="email" class="test-input" name="email" placeholder="Email">
+        <input type="password" class="test-input" data-qa="password-field" placeholder="Password">
+        
+        <br><br>
+        <a href="#" id="home-link" style="color: #007bff; text-decoration: none; margin: 5px;">Home Link</a>
+        <a href="#" style="color: #007bff; text-decoration: none; margin: 5px;" data-testid="about-link">About Link</a>
+        <a href="#" style="color: #007bff; text-decoration: none; margin: 5px;" name="contact-link">Contact Link</a>
+        
+        <br><br>
+        <div id="test-div" style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin: 10px 0;">
+            <h4>Test Div Element</h4>
+            <p>This div has an ID and can be inspected.</p>
+        </div>
+        
+        <div class="test-class" style="background: #e9ecef; padding: 15px; border-radius: 4px; margin: 10px 0;">
+            <h4>Class-based Div</h4>
+            <p>This div uses CSS classes for styling.</p>
+        </div>
+        
+        <div data-testid="data-div" style="background: #d1ecf1; padding: 15px; border-radius: 4px; margin: 10px 0;">
+            <h4>Data Attribute Div</h4>
+            <p>This div has a data-testid attribute.</p>
+        </div>
+
+        <div class="status warning">
+            <strong>Troubleshooting:</strong> If the extension doesn't work:
+            <ol>
+                <li>Make sure you generated icons using create-icons.html</li>
+                <li>Check chrome://extensions/ for any error messages</li>
+                <li>Try refreshing the page and starting inspect mode again</li>
+                <li>Check browser console for JavaScript errors</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        console.log('Verification page loaded');
+        
+        // Add some basic functionality
+        document.querySelectorAll('.test-button').forEach(button => {
+            button.addEventListener('click', function() {
+                console.log('Test button clicked:', this.textContent);
+            });
+        });
+        
+        // Check if content script is loaded
+        setTimeout(() => {
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                console.log('Chrome extension APIs available');
+            } else {
+                console.log('Chrome extension APIs not available');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+/* SmartLocator Content Styles */
+
+/* Element highlighting */
+.smartlocator-highlight {
+    outline: 3px solid #007bff !important;
+    outline-offset: 2px !important;
+    background-color: rgba(0, 123, 255, 0.1) !important;
+    position: relative !important;
+    z-index: 10000 !important;
+    transition: all 0.2s ease !important;
+}
+
+.smartlocator-highlight::after {
+    content: 'SmartLocator';
+    position: absolute;
+    top: -25px;
+    left: 0;
+    background: #007bff;
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+    border-radius: 3px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    z-index: 10001;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.smartlocator-highlight::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 1px solid rgba(0, 123, 255, 0.3);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* Inspect cursor */
+.smartlocator-inspect-cursor {
+    cursor: crosshair !important;
+}
+
+.smartlocator-inspect-cursor * {
+    cursor: crosshair !important;
+}
+
+/* Inspect panel */
+.smartlocator-inspect-panel {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 400px !important;
+    max-height: 80vh !important;
+    background: white !important;
+    border: 1px solid #ddd !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15) !important;
+    z-index: 10000 !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    overflow: hidden !important;
+    animation: smartlocator-slide-in 0.3s ease-out !important;
+}
+
+@keyframes smartlocator-slide-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.smartlocator-panel-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 16px 20px !important;
+    border-bottom: 1px solid #ddd !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    color: white !important;
+}
+
+.smartlocator-panel-header h3 {
+    margin: 0 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: white !important;
+}
+
+.smartlocator-panel-header button {
+    background: none !important;
+    border: none !important;
+    color: white !important;
+    cursor: pointer !important;
+    font-size: 18px !important;
+    padding: 4px !important;
+    border-radius: 4px !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.smartlocator-panel-header button:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.smartlocator-panel-content {
+    padding: 20px !important;
+    max-height: calc(80vh - 60px) !important;
+    overflow-y: auto !important;
+    background: #f8f9fa !important;
+}
+
+.smartlocator-panel-content h4 {
+    margin: 0 0 12px 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+}
+
+.smartlocator-panel-content p {
+    margin: 0 0 16px 0 !important;
+    font-size: 13px !important;
+    color: #666 !important;
+    line-height: 1.4 !important;
+}
+
+/* Locator items */
+.smartlocator-locator-item {
+    padding: 16px !important;
+    border: 1px solid #e1e5e9 !important;
+    border-radius: 8px !important;
+    margin-bottom: 12px !important;
+    background: white !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+}
+
+.smartlocator-locator-item:hover {
+    border-color: #007bff !important;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15) !important;
+    transform: translateY(-1px) !important;
+}
+
+.smartlocator-locator-item.best {
+    border-color: #28a745 !important;
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.05) 0%, rgba(40, 167, 69, 0.1) 100%) !important;
+    position: relative !important;
+}
+
+.smartlocator-locator-item.best::before {
+    content: '⭐ Best Locator';
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    background: #28a745;
+    color: white;
+    padding: 2px 8px;
+    font-size: 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.smartlocator-locator-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 8px !important;
+}
+
+.smartlocator-locator-type {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #007bff !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    background: rgba(0, 123, 255, 0.1) !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+}
+
+.smartlocator-locator-score {
+    font-size: 11px !important;
+    color: #6c757d !important;
+    background: #f8f9fa !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+}
+
+.smartlocator-locator-code {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace !important;
+    font-size: 12px !important;
+    background: #f8f9fa !important;
+    padding: 10px 12px !important;
+    border-radius: 6px !important;
+    word-break: break-all !important;
+    border: 1px solid #e9ecef !important;
+    color: #333 !important;
+    line-height: 1.4 !important;
+    position: relative !important;
+}
+
+.smartlocator-locator-code::before {
+    content: '📋';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 12px;
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+/* Buttons */
+.smartlocator-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 16px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+    font-family: inherit !important;
+}
+
+.smartlocator-btn-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3) !important;
+}
+
+.smartlocator-btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4) !important;
+}
+
+.smartlocator-btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #545b62 100%) !important;
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3) !important;
+}
+
+.smartlocator-btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62 0%, #495057 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4) !important;
+}
+
+/* Element info section */
+.smartlocator-element-info {
+    background: white !important;
+    padding: 16px !important;
+    border-radius: 8px !important;
+    margin-bottom: 20px !important;
+    border: 1px solid #e1e5e9 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+}
+
+.smartlocator-element-details {
+    background: #f8f9fa !important;
+    padding: 12px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+    color: #333 !important;
+    border: 1px solid #e9ecef !important;
+    word-break: break-all !important;
+}
+
+/* Actions section */
+.smartlocator-actions {
+    display: flex !important;
+    gap: 12px !important;
+    margin-top: 20px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid #e1e5e9 !important;
+}
+
+.smartlocator-actions .smartlocator-btn {
+    flex: 1 !important;
+    justify-content: center !important;
+}
+
+/* Notifications */
+.smartlocator-notification {
+    position: fixed !important;
+    top: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+    color: white !important;
+    padding: 12px 20px !important;
+    border-radius: 8px !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    z-index: 10001 !important;
+    box-shadow: 0 4px 16px rgba(40, 167, 69, 0.3) !important;
+    animation: smartlocator-notification-slide-in 0.3s ease-out !important;
+}
+
+@keyframes smartlocator-notification-slide-in {
+    from {
+        transform: translateX(-50%) translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Loading states */
+.smartlocator-loading {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    color: #666 !important;
+    font-size: 14px !important;
+}
+
+.smartlocator-loading::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e9ecef;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: smartlocator-spin 1s linear infinite;
+    margin-right: 12px;
+}
+
+@keyframes smartlocator-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .smartlocator-inspect-panel {
+        width: 90vw !important;
+        right: 5vw !important;
+        left: 5vw !important;
+    }
+    
+    .smartlocator-actions {
+        flex-direction: column !important;
+    }
+    
+    .smartlocator-locator-code {
+        font-size: 11px !important;
+        padding: 8px 10px !important;
+    }
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+    .smartlocator-inspect-panel {
+        background: #1a1a1a !important;
+        border-color: #333 !important;
+    }
+    
+    .smartlocator-panel-content {
+        background: #2d2d2d !important;
+    }
+    
+    .smartlocator-locator-item {
+        background: #333 !important;
+        border-color: #444 !important;
+        color: #fff !important;
+    }
+    
+    .smartlocator-locator-code {
+        background: #444 !important;
+        border-color: #555 !important;
+        color: #fff !important;
+    }
+    
+    .smartlocator-panel-content h4 {
+        color: #fff !important;
+    }
+    
+    .smartlocator-panel-content p {
+        color: #ccc !important;
+    }
+}
+
+/* Scrollbar styling */
+.smartlocator-panel-content::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.smartlocator-panel-content::-webkit-scrollbar-track {
+    background: #f1f1f1 !important;
+    border-radius: 3px !important;
+}
+
+.smartlocator-panel-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1 !important;
+    border-radius: 3px !important;
+}
+
+.smartlocator-panel-content::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8 !important;
+}
+
+/* Focus states for accessibility */
+.smartlocator-btn:focus {
+    outline: 2px solid #007bff !important;
+    outline-offset: 2px !important;
+}
+
+.smartlocator-locator-item:focus {
+    outline: 2px solid #007bff !important;
+    outline-offset: 2px !important;
+}
+
+/* Print styles */
+@media print {
+    .smartlocator-inspect-panel,
+    .smartlocator-highlight,
+    .smartlocator-notification {
+        display: none !important;
+    }
+}

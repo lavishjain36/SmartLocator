@@ -1,0 +1,77 @@
+{
+  "name": "smartlocator",
+  "version": "1.0.0",
+  "description": "Next-Gen Chrome Extension for Selenium/Test Automation - Generate all possible locators with AI-powered suggestions",
+  "main": "manifest.json",
+  "scripts": {
+    "build": "echo 'No build process required for Chrome extension'",
+    "dev": "echo 'Load extension in Chrome with Developer mode enabled'",
+    "test": "echo 'Test by loading extension in Chrome and navigating to test websites'",
+    "package": "zip -r smartlocator-v1.0.0.zip . -x '*.git*' 'node_modules/*' '*.DS_Store' '*.log'",
+    "lint": "echo 'No linting configured yet'",
+    "format": "echo 'No formatting configured yet'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "selenium",
+    "test-automation",
+    "locators",
+    "webdriver",
+    "playwright",
+    "cypress",
+    "puppeteer",
+    "webdriverio",
+    "xpath",
+    "css-selectors",
+    "testing",
+    "qa",
+    "automation"
+  ],
+  "author": {
+    "name": "SmartLocator Team",
+    "email": "contact@smartlocator.dev",
+    "url": "https://github.com/your-username/smartlocator"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/smartlocator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/smartlocator/issues"
+  },
+  "homepage": "https://github.com/your-username/smartlocator#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "manifest": {
+    "version": 3,
+    "permissions": [
+      "activeTab",
+      "storage",
+      "scripting"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ]
+  },
+  "files": [
+    "manifest.json",
+    "popup.html",
+    "popup.css",
+    "popup.js",
+    "content.js",
+    "content.css",
+    "background.js",
+    "options.html",
+    "options.js",
+    "welcome.html",
+    "icons/",
+    "README.md"
+  ],
+  "browserslist": [
+    "Chrome >= 88"
+  ]
+}

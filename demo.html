@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLocator Demo Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+        }
+        .demo-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .demo-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .test-input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 5px;
+        }
+        .test-link {
+            color: #007bff;
+            text-decoration: none;
+            margin: 5px;
+            display: inline-block;
+        }
+        .test-link:hover {
+            text-decoration: underline;
+        }
+        .test-div {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .instructions {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .instructions h4 {
+            margin-top: 0;
+            color: #0c5460;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 SmartLocator Demo Page</h1>
+        
+        <div class="instructions">
+            <h4>How to Test SmartLocator:</h4>
+            <ol>
+                <li>Install the SmartLocator Chrome extension</li>
+                <li>Click the SmartLocator icon in your browser toolbar</li>
+                <li>Click "Start Inspect Mode" in the popup</li>
+                <li>Click on any element below to see generated locators</li>
+                <li>A floating panel will appear with all possible locators</li>
+                <li>Click any locator to copy it to clipboard</li>
+            </ol>
+        </div>
+
+        <div class="demo-section">
+            <h3>Buttons with Different Attributes</h3>
+            <button id="primary-button" class="test-button" data-testid="primary-btn">Primary Button</button>
+            <button class="test-button" name="secondary-btn">Secondary Button</button>
+            <button class="test-button" data-qa="submit-button">Submit Button</button>
+            <button class="test-button" aria-label="Delete item">Delete</button>
+        </div>
+
+        <div class="demo-section">
+            <h3>Form Elements</h3>
+            <input type="text" id="username" class="test-input" placeholder="Username" data-testid="username-input">
+            <input type="email" class="test-input" name="email" placeholder="Email">
+            <input type="password" class="test-input" data-qa="password-field" placeholder="Password">
+            <select id="country" class="test-input">
+                <option value="">Select Country</option>
+                <option value="us">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="ca">Canada</option>
+            </select>
+        </div>
+
+        <div class="demo-section">
+            <h3>Links and Navigation</h3>
+            <a href="#" class="test-link" id="home-link">Home</a>
+            <a href="#" class="test-link" data-testid="about-link">About Us</a>
+            <a href="#" class="test-link" name="contact-link">Contact</a>
+            <a href="#" class="test-link" data-qa="help-link">Help & Support</a>
+        </div>
+
+        <div class="demo-section">
+            <h3>Content Sections</h3>
+            <div class="test-div" id="welcome-section">
+                <h4>Welcome Message</h4>
+                <p>This is a <span class="highlight">highlighted text</span> within a paragraph.</p>
+            </div>
+            <div class="test-div" data-testid="info-box">
+                <h4>Information Box</h4>
+                <p>This div has a data-testid attribute for easy testing.</p>
+            </div>
+            <div class="test-div" data-qa="content-area">
+                <h4>Content Area</h4>
+                <p>This div uses data-qa attribute for quality assurance testing.</p>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>Complex Elements</h3>
+            <div class="test-div" id="complex-container">
+                <button class="test-button" data-testid="nested-button">Nested Button</button>
+                <input type="text" class="test-input" placeholder="Nested input">
+                <a href="#" class="test-link">Nested link</a>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>Elements with Multiple Classes</h3>
+            <button class="test-button btn-primary btn-large" id="multi-class-btn">Multi-Class Button</button>
+            <div class="test-div card-container main-content" data-testid="multi-class-div">
+                <p>This element has multiple CSS classes</p>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>Accessibility Elements</h3>
+            <button class="test-button" aria-label="Close dialog" aria-describedby="close-desc">×</button>
+            <div id="close-desc" class="sr-only">Closes the current dialog</div>
+            
+            <input type="text" class="test-input" aria-label="Search products" aria-required="true">
+            <label for="newsletter" class="test-label">Subscribe to newsletter</label>
+            <input type="checkbox" id="newsletter" class="test-checkbox">
+        </div>
+
+        <div class="demo-section">
+            <h3>Dynamic Content</h3>
+            <div id="dynamic-content" class="test-div">
+                <p>This content can be dynamically updated</p>
+            </div>
+            <button class="test-button" onclick="updateContent()">Update Content</button>
+        </div>
+    </div>
+
+    <script>
+        function updateContent() {
+            const content = document.getElementById('dynamic-content');
+            content.innerHTML = '<p>Content updated at ' + new Date().toLocaleTimeString() + '</p>';
+        }
+
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Demo page loaded. Ready for SmartLocator testing!');
+            
+            // Add click handlers for demo purposes
+            document.querySelectorAll('.test-button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (!e.target.onclick) {
+                        console.log('Button clicked:', e.target.textContent);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

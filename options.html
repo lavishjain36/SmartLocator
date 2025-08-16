@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLocator Settings</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .settings-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .settings-section h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .setting-group {
+            margin-bottom: 25px;
+        }
+
+        .setting-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .setting-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .setting-group select,
+        .setting-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .setting-group select:focus,
+        .setting-group input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .theme-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-option:hover {
+            border-color: #007bff;
+        }
+
+        .theme-option.active {
+            border-color: #007bff;
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        .theme-option input {
+            margin: 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .status {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .advanced-settings {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .advanced-settings h3 {
+            color: #6c757d;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .info-text {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .shortcut-display {
+            background: #e9ecef;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #495057;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .settings-section {
+                padding: 20px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-cog"></i> SmartLocator Settings</h1>
+            <p>Configure your SmartLocator experience</p>
+        </div>
+
+        <div id="status" class="status" style="display: none;"></div>
+
+        <!-- General Settings -->
+        <div class="settings-section">
+            <h2><i class="fas fa-sliders-h"></i> General Settings</h2>
+            
+            <div class="setting-group">
+                <label for="theme">Theme</label>
+                <div class="theme-toggle">
+                    <div class="theme-option" data-theme="light">
+                        <input type="radio" name="theme" value="light" id="theme-light">
+                        <label for="theme-light"><i class="fas fa-sun"></i> Light</label>
+                    </div>
+                    <div class="theme-option" data-theme="dark">
+                        <input type="radio" name="theme" value="dark" id="theme-dark">
+                        <label for="theme-dark"><i class="fas fa-moon"></i> Dark</label>
+                    </div>
+                    <div class="theme-option" data-theme="auto">
+                        <input type="radio" name="theme" value="auto" id="theme-auto">
+                        <label for="theme-auto"><i class="fas fa-magic"></i> Auto</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label for="framework">Default Framework</label>
+                <select id="framework">
+                    <option value="selenium">Selenium</option>
+                    <option value="playwright">Playwright</option>
+                    <option value="cypress">Cypress</option>
+                    <option value="puppeteer">Puppeteer</option>
+                    <option value="webdriverio">WebDriverIO</option>
+                </select>
+                <div class="info-text">Choose your preferred automation framework</div>
+            </div>
+
+            <div class="setting-group">
+                <label for="language">Default Language</label>
+                <select id="language">
+                    <option value="java">Java</option>
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="csharp">C#</option>
+                </select>
+                <div class="info-text">Select your preferred programming language</div>
+            </div>
+        </div>
+
+        <!-- Locator Preferences -->
+        <div class="settings-section">
+            <h2><i class="fas fa-crosshairs"></i> Locator Preferences</h2>
+            
+            <div class="setting-group">
+                <label for="attributePriority">Attribute Priority</label>
+                <select id="attributePriority">
+                    <option value="data-testid">data-testid (Recommended)</option>
+                    <option value="id">id</option>
+                    <option value="aria-label">aria-label</option>
+                    <option value="class">class</option>
+                    <option value="name">name</option>
+                </select>
+                <div class="info-text">Choose which attributes to prioritize when generating locators</div>
+            </div>
+
+            <div class="setting-group">
+                <label>Locator Types to Generate</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="generateId" checked>
+                    <label for="generateId">ID Locators</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="generateName" checked>
+                    <label for="generateName">Name Locators</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="generateClass" checked>
+                    <label for="generateClass">Class Locators</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="generateCss" checked>
+                    <label for="generateCss">CSS Selectors</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="generateXpath" checked>
+                    <label for="generateXpath">XPath Expressions</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="generateCustom" checked>
+                    <label for="generateCustom">Custom Attributes</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Settings -->
+        <div class="settings-section">
+            <h2><i class="fas fa-tools"></i> Advanced Settings</h2>
+            
+            <div class="advanced-settings">
+                <h3>Keyboard Shortcuts</h3>
+                <p>Current shortcut: <span class="shortcut-display">Ctrl+Shift+L</span></p>
+                <div class="info-text">This shortcut starts inspect mode from any webpage</div>
+            </div>
+
+            <div class="setting-group">
+                <label for="maxRecentLocators">Maximum Recent Locators</label>
+                <input type="number" id="maxRecentLocators" min="5" max="50" value="10">
+                <div class="info-text">Number of recent locators to store (5-50)</div>
+            </div>
+
+            <div class="setting-group">
+                <label for="autoSave">Auto-save Settings</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="autoSave" checked>
+                    <label for="autoSave">Automatically save settings when changed</label>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label for="showNotifications">Show Notifications</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="showNotifications" checked>
+                    <label for="showNotifications">Display success/error notifications</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="settings-section">
+            <h2><i class="fas fa-database"></i> Data Management</h2>
+            
+            <div class="setting-group">
+                <label>Recent Locators</label>
+                <div class="info-text">Manage your recently generated locators</div>
+                <div style="margin-top: 10px;">
+                    <button class="btn btn-secondary" onclick="clearRecentLocators()">
+                        <i class="fas fa-trash"></i> Clear Recent Locators
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportSettings()">
+                        <i class="fas fa-download"></i> Export Settings
+                    </button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Reset to Defaults</label>
+                <div class="info-text">Reset all settings to their default values</div>
+                <div style="margin-top: 10px;">
+                    <button class="btn btn-danger" onclick="resetToDefaults()">
+                        <i class="fas fa-undo"></i> Reset All Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button class="btn btn-primary" onclick="saveSettings()">
+                <i class="fas fa-save"></i> Save Settings
+            </button>
+            <button class="btn btn-secondary" onclick="closeOptions()">
+                <i class="fas fa-times"></i> Close
+            </button>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

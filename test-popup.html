@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLocator Popup Test</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 20px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            display: inline-block;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>SmartLocator Popup Test</h1>
+    <p>This is a test to verify the popup styling and layout works correctly.</p>
+    
+    <div class="test-container">
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">
+                    <i class="fas fa-crosshairs"></i>
+                    <h1>SmartLocator</h1>
+                </div>
+                <div class="theme-toggle">
+                    <button id="themeToggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Inspect Mode Section -->
+                <section class="inspect-section">
+                    <button id="startInspect" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Start Inspect Mode
+                    </button>
+                    <p class="hint">Click to enter inspect mode and select any element on the page</p>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button id="captureElement" class="btn btn-secondary">
+                            <i class="fas fa-camera"></i>
+                            Capture Element
+                        </button>
+                        <button id="exportAll" class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Export All
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Settings -->
+                <section class="settings">
+                    <h3>Preferences</h3>
+                    <div class="setting-item">
+                        <label for="frameworkSelect">Framework:</label>
+                        <select id="frameworkSelect" class="select">
+                            <option value="selenium">Selenium</option>
+                            <option value="playwright">Playwright</option>
+                            <option value="cypress">Cypress</option>
+                            <option value="puppeteer">Puppeteer</option>
+                            <option value="webdriverio">WebDriverIO</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="languageSelect">Language:</label>
+                        <select id="languageSelect" class="select">
+                            <option value="java">Java</option>
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="csharp">C#</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="attributePriority">Priority:</label>
+                        <select id="attributePriority" class="select">
+                            <option value="data-testid">data-testid</option>
+                            <option value="id">id</option>
+                            <option value="aria-label">aria-label</option>
+                            <option value="class">class</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Recent Locators -->
+                <section class="recent-locators" id="recentLocators" style="display: none;">
+                    <h3>Recent Locators</h3>
+                    <div class="locator-list" id="locatorList">
+                        <!-- Recent locators will be populated here -->
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="status" id="status">
+                    Ready to inspect elements
+                </div>
+                <div class="shortcuts">
+                    <span class="shortcut">Ctrl+Shift+L</span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Simple test functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Test popup loaded');
+            
+            // Test theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const currentTheme = document.documentElement.getAttribute('data-theme');
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    
+                    const icon = themeToggle.querySelector('i');
+                    if (icon) {
+                        icon.className = newTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+                    }
+                });
+            }
+            
+            // Test buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    console.log('Button clicked:', button.textContent.trim());
+                    const status = document.getElementById('status');
+                    if (status) {
+                        status.textContent = `Clicked: ${button.textContent.trim()}`;
+                        setTimeout(() => {
+                            status.textContent = 'Ready to inspect elements';
+                        }, 2000);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

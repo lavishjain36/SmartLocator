@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to SmartLocator</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .welcome-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f8f9fa;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .feature p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .quick-start {
+            background: #e3f2fd;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .quick-start h2 {
+            color: #1976d2;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .steps {
+            list-style: none;
+        }
+
+        .steps li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .steps li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            background: #007bff;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .steps {
+            counter-reset: step-counter;
+        }
+
+        .actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #dee2e6;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .shortcuts {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .shortcuts h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .shortcut {
+            background: #856404;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-crosshairs"></i>
+            </div>
+            <h1>Welcome to SmartLocator</h1>
+            <p>The Next-Gen Chrome Extension for Selenium/Test Automation</p>
+        </div>
+
+        <div class="content">
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-search"></i>
+                    <h3>Smart Element Inspection</h3>
+                    <p>Hover and click any element to instantly generate all possible locators with real-time validation.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-code"></i>
+                    <h3>Multi-Framework Support</h3>
+                    <p>Generate locators for Selenium, Playwright, Cypress, Puppeteer, and WebDriverIO in multiple languages.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-star"></i>
+                    <h3>AI-Powered Ranking</h3>
+                    <p>Automatically identify the best locator with uniqueness scoring and reliability analysis.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-download"></i>
+                    <h3>One-Click Export</h3>
+                    <p>Export locators in JSON, CSV, or ready-to-use test scripts for your preferred framework.</p>
+                </div>
+            </div>
+
+            <div class="quick-start">
+                <h2><i class="fas fa-rocket"></i> Quick Start Guide</h2>
+                <ol class="steps">
+                    <li>Navigate to any webpage where you want to generate locators</li>
+                    <li>Click the SmartLocator extension icon in your browser toolbar</li>
+                    <li>Click "Start Inspect Mode" to begin element selection</li>
+                    <li>Hover over elements to highlight them, then click to generate locators</li>
+                    <li>Copy the best locator or export all generated locators</li>
+                </ol>
+            </div>
+
+            <div class="shortcuts">
+                <h3><i class="fas fa-keyboard"></i> Keyboard Shortcuts</h3>
+                <p>Press <span class="shortcut">Ctrl+Shift+L</span> (Windows/Linux) or <span class="shortcut">Cmd+Shift+L</span> (Mac) to quickly start inspect mode from any webpage.</p>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="startTutorial()">
+                    <i class="fas fa-play"></i>
+                    Start Tutorial
+                </button>
+                <a href="#" class="btn btn-secondary" onclick="openSettings()">
+                    <i class="fas fa-cog"></i>
+                    Configure Settings
+                </a>
+                <a href="#" class="btn btn-secondary" onclick="viewDocumentation()">
+                    <i class="fas fa-book"></i>
+                    View Documentation
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>SmartLocator v1.0.0 - Built for modern test automation workflows</p>
+            <p>Need help? Check out our documentation or report issues on GitHub.</p>
+        </div>
+    </div>
+
+    <script>
+        function startTutorial() {
+            // Open a tutorial page or start the first-time user experience
+            chrome.tabs.create({
+                url: 'https://example.com/tutorial'
+            });
+        }
+
+        function openSettings() {
+            // Open extension options page
+            chrome.runtime.openOptionsPage();
+        }
+
+        function viewDocumentation() {
+            // Open documentation
+            chrome.tabs.create({
+                url: 'https://github.com/your-repo/smartlocator'
+            });
+        }
+
+        // Auto-close welcome page after 30 seconds
+        setTimeout(() => {
+            window.close();
+        }, 30000);
+    </script>
+</body>
+</html>
