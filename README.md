@@ -2,7 +2,7 @@
 
 **The Next-Gen Chrome Extension for Selenium/Test Automation**
 
-SmartLocator is a powerful Chrome extension that revolutionizes how you generate and manage locators for web automation testing. It goes beyond traditional tools like SelectorsHub by providing AI-powered suggestions, multi-framework support, and intelligent ranking of locators.
+SmartLocator is a powerful Chrome extension that revolutionizes how you generate and manage locators for web automation testing. It goes beyond traditional tools like multi-framework support, and intelligent ranking of locators.
 
 ## ✨ Features
 
@@ -21,11 +21,6 @@ SmartLocator is a powerful Chrome extension that revolutionizes how you generate
 - **XPath**: Absolute, relative, and text-based XPath expressions
 - **Custom Attributes**: Support for `data-testid`, `aria-label`, etc.
 
-### 🤖 AI-Powered Intelligence
-- **Smart Ranking**: Automatically identifies the best locator with ⭐ rating
-- **Uniqueness Scoring**: Shows "Matches 1 of 1" or "3 matches found"
-- **Reliability Analysis**: Ranks locators by stability and maintainability
-- **Self-Healing Suggestions**: Recommends fallback locators if primary breaks
 
 ### 🛠️ Multi-Framework Support
 - **Selenium**: Java, Python, JavaScript, C#
